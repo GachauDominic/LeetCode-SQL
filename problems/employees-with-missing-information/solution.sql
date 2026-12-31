@@ -95,3 +95,17 @@ GROUP BY employee_id
 HAVING COUNT(*) = 1
 ORDER BY employee_id;
 */
+
+/*
+SELECT
+    CASE
+        WHEN e.employee_id IS NULL THEN s.employee_id
+        ELSE e.employee_id
+    END AS employee_id
+FROM Employees e
+FULL OUTER JOIN Salaries s
+    ON e.employee_id = s.employee_id
+WHERE e.employee_id IS NULL
+   OR s.employee_id IS NULL
+ORDER BY employee_id;
+*/
